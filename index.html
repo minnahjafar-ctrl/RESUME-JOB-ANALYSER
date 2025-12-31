@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job-Resume Compatibility Analyzer</title>
+  <meta name="description" content="Analyze how well your resume matches a job description. Get actionable insights to improve your application.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      
+      <h1>Job–Resume Compatibility Analyzer</h1>
+      <p>Instantly analyze how well your resume matches a job description. Get actionable insights to improve your application.</p>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Input Card -->
+    <div class="card">
+      <form id="analyzerForm">
+        <div class="input-grid">
+          <!-- Resume Input -->
+          <div class="form-group">
+            <label>
+              <span>📄</span>
+              Resume Text
+            </label>
+            <textarea 
+              id="resume" 
+              name="resume" 
+              placeholder="Paste your resume content here..."
+            ></textarea>
+          </div>
+
+          <!-- Job Description Input -->
+          <div class="form-group">
+            <label>
+              <span>💼</span>
+              Job Description
+            </label>
+            <textarea 
+              id="jobDescription" 
+              name="job" 
+              placeholder="Paste the job description here..."
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message"></div>
+
+        <!-- Analyze Button -->
+        <div class="btn-container">
+          <button type="submit" id="analyzeBtn" class="btn-primary">
+            <div id="spinner" class="spinner" style="display: none;"></div>
+            <span id="btnText">🔍 Analyze Compatibility</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Result Card -->
+    <div id="resultCard" class="card result-card">
+      <!-- Score Section -->
+      <div class="score-section">
+        <div class="score-circle">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle class="bg" cx="70" cy="70" r="54"></circle>
+            <circle id="scoreProgress" class="progress" cx="70" cy="70" r="54"></circle>
+          </svg>
+          <span id="scoreText" class="score-text">0%</span>
+        </div>
+        <div id="matchLabel" class="match-label">--</div>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="skills-section">
+        <!-- Matching Skills -->
+        <div class="skills-group">
+          <h3>
+            <span>✅</span>
+            Matching Skills
+          </h3>
+          <div id="matchingSkills" class="skills-list"></div>
+        </div>
+
+        <!-- Missing Skills -->
+        <div class="skills-group">
+          <h3>
+            <span>❌</span>
+            Missing Skills
+          </h3>
+          <div id="missingSkills" class="skills-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>Built with precision for job seekers</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
